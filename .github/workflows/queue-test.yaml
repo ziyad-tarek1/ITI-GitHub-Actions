@@ -9,6 +9,7 @@ on:
 concurrency:
   group: queue-test-${{ github.event.pull_request.merged }}
   queue: max
+  cancel-in-progress: true # case 10: invalid combo
 
 permissions:
   contents: write
