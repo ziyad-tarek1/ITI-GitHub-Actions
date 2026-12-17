@@ -1,0 +1,59 @@
+name: Queue Test
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+    paths: ['custom-images/**']
+
+concurrency:
+  group: queue-test-${{ github.event.pull_request.merged }}
+  queue: max
+
+permissions:
+  contents: write
+
+jobs:
+  detect:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "detect start $(date -u +%T)"; sleep 20
+
+  release:
+    needs: detect
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          set -euo pipefail
+          git fetch -q --tags --force
+          LATEST=$(git tag -l 'app/v*' | sed 's|^app/v||' | sort -V | tail -n 1)
+          if [ -z "$LATEST" ]; then NEXT=1.0.0; else IFS=. read -r a b c <<< "$LATEST"; NEXT="$a.$b.$((c + 1))"; fi
+          echo "PR #$PR read ${LATEST:-none} -> $NEXT at $(date -u +%T)"
+          sleep 30
+          git tag "app/v$NEXT" "$SHA"
+          git push origin "app/v$NEXT"
+          echo "PR #$PR -> app/v$NEXT at $(date -u +%T)" >> "$GITHUB_STEP_SUMMARY"
+
+  build-preprod:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          sleep 60
+          case "$TITLE" in *FAIL*) echo "forced failure"; exit 1 ;; esac
+          echo "build-preprod end $(date -u +%T)"
+
+  build-prod:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 60; echo "build-prod end $(date -u +%T)"
