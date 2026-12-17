@@ -12,6 +12,6 @@ for i in $(seq 1 "$count"); do
   git add "custom-images/app/$b.txt"
   git commit -q -m "queue test: $b"
   git push -q -u origin "$b" 2>/dev/null
-  gh pr create -B main -H "$b" -t "queue test $b" -b "Queue test PR ($b)" | sed 's|.*/||'
+  gh pr create -B main -H "$b" -t "queue test $b" -b "Queue test PR ($b)" 2>/dev/null | sed 's|.*/||'
 done
 git switch -q "$start"

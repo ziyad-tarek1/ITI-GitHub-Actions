@@ -8,7 +8,7 @@ on:
 
 concurrency:
   group: queue-test-${{ github.event.pull_request.merged }}
-  # queue: max  (case 0: removed)
+  queue: max
 
 permissions:
   contents: write
