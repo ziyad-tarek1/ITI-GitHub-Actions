@@ -48,7 +48,7 @@ jobs:
       - env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
-          sleep 60
+          sleep 600
           case "$TITLE" in *FAIL*) echo "forced failure"; exit 1 ;; esac
           echo "build-preprod end $(date -u +%T)"
 
@@ -56,4 +56,4 @@ jobs:
     needs: release
     runs-on: ubuntu-latest
     steps:
-      - run: sleep 60; echo "build-prod end $(date -u +%T)"
+      - run: sleep 600; echo "build-prod end $(date -u +%T)"
