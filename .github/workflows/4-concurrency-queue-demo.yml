@@ -1,0 +1,34 @@
+name: 4 - Concurrency queue demo
+
+# Only one run of this group runs at a time; new runs wait (pending) until the
+# running one ends (success, failure or cancel). queue: max keeps up to 100 waiting
+# runs instead of the default 1 (default `single` cancels the older pending run).
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "How long the job sleeps"
+        default: "60"
+      fail:
+        description: "Fail at the end (to prove a failed run still releases the queue)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: queue-demo
+  queue: max # not allowed together with cancel-in-progress: true
+
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate work
+        run: |
+          echo "Run #${{ github.run_number }} started at $(date -u +%T)"
+          sleep ${{ inputs.seconds }}
+          echo "Run #${{ github.run_number }} finished at $(date -u +%T)"
+
+      - name: Fail on purpose
+        if: inputs.fail
+        run: exit 1
