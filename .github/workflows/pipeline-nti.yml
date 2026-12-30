@@ -5,18 +5,10 @@ name: NTI PIPELINE
 on:
     # manual trigger
     workflow_dispatch:
-    # scheduled trigger
-    schedule:
-      - cron: '0 0 * * *'
     # push trigger
     push:
       # on main branch
       # best practice to ignore files that are not related to the pipeline
-      paths-ignore:
-        - README.md
-        - .gitignore
-        - Trigger.md
-  
       branches:
         - main
 jobs:
