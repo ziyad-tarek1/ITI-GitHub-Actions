@@ -16,7 +16,7 @@ on:
 # Environment variables Workflow Level
 env:
   DB_HOST: MYHOST.workflow.com
-
+ # DB_PASSWORD
 
 
 jobs:
@@ -32,7 +32,10 @@ jobs:
           DB_HOST: MYHOST.step.com 
         run: |
           echo "the host is : $DB_HOST "
+          echo" {{secrets.DB_PASSWORD }}"
+        
 
+          mysql -h myhost.com -u root -p{{secrets.DB_PASSWORD }}
 
       - name: print env
         run: |
@@ -41,7 +44,7 @@ jobs:
   new-job:
     runs-on: ubuntu-latest
     steps:
-      
+
       - name: print env
         run: |
             echo "the host is : $DB_HOST "
