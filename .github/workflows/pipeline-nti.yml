@@ -20,16 +20,29 @@ jobs:
             - name: step one
               run: echo "HELLO FROM NTI" >> NTI.TXT
 
-            - name: step two (Install python)
-              uses: actions/setup-python@v7
+            - name: 'Upload Artifact'
+              uses: actions/upload-artifact@v4
               with:
-                python-version: '3.13' 
+                name: my-artifact
+                path: NTI.TXT
+                retention-days: 5
+          
+            # - name: step two (Install python)
+            #   uses: actions/setup-python@v7
+            #   with:
+            #     python-version: '3.13' 
 
     job-2:
         runs-on: ubuntu-latest # github hosted runner VM ubuntu (standerd)
         needs: [job-1]
         steps:
 
-            - name: step one
-              run: cat  NTI.TXT
+           - name: Download a single artifact
+             uses: actions/download-artifact@v5
+             with:
+               name: my-artifact
+
+
+           - name: step one
+             run: cat  NTI.TXT
 
