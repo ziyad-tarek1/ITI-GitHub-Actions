@@ -26,6 +26,7 @@ jobs:
     env:
       DB_HOST: MYHOST.job.com
     steps:
+
       - name: print env
         env: 
           DB_HOST: MYHOST.step.com 
@@ -33,56 +34,14 @@ jobs:
           echo "the host is : $DB_HOST "
 
 
-#       - name: Repo level (secrets.ADMIN_PASSWORD)
-#         run: |
-#           echo "Level: REPO"
-#           echo "REPO SECRET VALUE IS: ADMIN_PASSWORD = ${{ secrets.ADMIN_PASSWORD }}"
-#           echo "ADMIN_PASSWORD = $ADMIN_PASSWORD_VALUE"
+      - name: print env
+        run: |
+            echo "the host is : $DB_HOST "
 
-#   # print-workflow-level:
-#   #   runs-on: ubuntu-latest
-#   #   # No job KEY → inherits workflow KEY=WORKFLOW
-#   #   steps:
-#   #     - name: Workflow level ($KEY)
-#   #       run: |
-#   #         echo "Level: WORKFLOW"
-#   #         echo "WORKFLOW  ENVIRONMENT VARIABLE VALUE IS: $KEY =  ${{ env.KEY }}"
-
-#   # print-job-level:
-#   #   # needs: print-workflow-level
-#   #   # if: success()
-#   #   runs-on: ubuntu-latest
-#   #   # Job KEY overrides workflow KEY
-#   #   env:
-#   #     KEY: JOB
-#   #   steps:
-#   #     - name: Job level ($KEY)
-#   #       run: |
-#   #         echo "Level: JOB"
-#   #         echo "JOB ENVIRONMENT VARIABLE VALUE IS: $KEY = ${{ env.KEY }}"
-
-#   #     - name: Step level ($KEY) — highest priority
-#   #       env:
-#   #         KEY: STEP
-#   #       run: |
-#   #         echo "Level: STEP (bonus — wins over job/workflow)"
-#   #         echo "STEP ENVIRONMENT VARIABLE VALUE IS: $KEY = ${{ env.KEY }}"
-
-
-# # repo level --> workflow level --> job level --> step level
-
-
-#   # # ---- Named envs at each scope (no override) ----
-#   # show-named-envs:
-#   #   runs-on: ubuntu-latest
-#   #   env:
-#   #     JOB_ENV: "I am job env"
-#   #   steps:
-#   #     - name: Print named envs
-#   #       env:
-#   #         STEP_ENV: "I am step env"
-#   #       run: |
-#   #         echo "vars.KEY (repo)=${{ vars.KEY }}"
-#   #         echo "WORKFLOW_ENV=$WORKFLOW_ENV"
-#   #         echo "JOB_ENV=$JOB_ENV"
-#   #         echo "STEP_ENV=$STEP_ENV"
+  new-job:
+    runs-on: ubuntu-latest
+    steps:
+      
+      - name: print env
+        run: |
+            echo "the host is : $DB_HOST "
