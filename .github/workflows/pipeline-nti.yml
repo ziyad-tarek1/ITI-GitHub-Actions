@@ -1,0 +1,38 @@
+# metadata (optional)
+name: NTI PIPELINE
+
+
+on:
+    # manual trigger
+    workflow_dispatch:
+    # scheduled trigger
+    schedule:
+      - cron: '0 0 * * *'
+    # push trigger
+    push:
+      # on main branch
+      # best practice to ignore files that are not related to the pipeline
+      paths-ignore:
+        - README.md
+        - .github/**
+        - .gitignore
+        - Trigger.md
+  
+      branches:
+        - main
+jobs:
+
+    job-1:
+        runs-on: ubuntu-latest # github hosted runner VM ubuntu (standerd)
+        steps:
+
+            - name: step one
+              run: echo "HELLO FROM NTI" >> NTI.TXT
+
+
+            
+
+            - name: step two (Install python)
+              uses: actions/setup-python@v7
+              with:
+                python-version: '3.13' 
